@@ -25,7 +25,7 @@ There are some additional rules for transforming the CED provided HCO System nam
 
 The rules can be examined in code here: [FsdRootCauseLogic.java](https://github.com/JeffersonLab/dtm/blob/c4bc42a9b7e17d72c2dc3ee3f7714ba9cd7da0ec/src/main/java/org/jlab/dtm/business/util/FsdRootCauseLogic.java#L62-L231)
 
-## Trip Data Format
+# Trip Data Format
 The raw trip data recorded by the FSD Logger is organized into one record per trip, with each trip having a relation (SQL Join) to zero or more Fault records (node and channel), and each Fault has zero or more Device records on the node/channel.
 
 The Database schema is defined here: [Oracle FSD DDL](https://github.com/JeffersonLab/dtm/blob/c4bc42a9b7e17d72c2dc3ee3f7714ba9cd7da0ec/container/oracle/initdb.d/02_ddl.sql#L219-L258)
@@ -34,3 +34,7 @@ A few notes on the data:
 1. We record the state of machine time accounting at a snapshot of time during the trip.  This is imperfect, but gives an idea if we're in SAM period for example and trip is bogus or what else might be going on with the machine.  Stored in FSD_TRIP table.
 1. We record DISJOINT_YN column (primary path field in DTM) in the FSD_FAULT table (node/channel).  This was something requested by SSG.  It turns out to be misleading and unhelpful in most cases.  It captures whether a node was in the path that latched its way to the Master node, otherwise was disjoint.  Due to limitations of our timing system and IOC scan rates, events are occurring outside of a shared global clock.  In other words, our FSD system has race conditions.   Within certain narrow cases this information may provide a hint (possibly in cases where nodes are ONLY SSG nodes, Ion Chamber, BLA, BLM), otherwise it's meaningless.
 1. We record FAULT_CONFIRMATION_YN column in the FSD_DEVICE_EXCEPTION table.  This also turns out to be misleading and unhelpful in most cases.  It is whether the FSD Logger was able to query the device and ask it to confirm if it faulted or not.  Because many (most) devices don't have an API to do this, it is super misleading as it mostly will be set to No, but likely because the device doesn't support being asked if it tripped or not, not because it didn't trip.
+
+# See Also:
+- [FSD High Level Apps Presentation (2015 Ops StayTreat)](https://indico.jlab.org/event/109/contributions/299/attachments/267/380/FSD_High_Level_Apps.pptx)
+- [FSDLib](https://devweb.acc.jlab.org/certified/doc/fsdlib/)
