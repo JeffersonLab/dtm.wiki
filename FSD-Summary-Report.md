@@ -3,11 +3,11 @@ How does the [FSD Summary](https://ace.jlab.org/dtm/reports/fsd-summary) report 
 
 When the Fast Shutdown System (FSD) trips, there may be multiple FSD Nodes flagged as currently in the faulted state.  Before we reset the system, the FSD Logger daemon records the timestamp of the trip and along with all nodes currently flagged as faulted into an Oracle relational database.
 
-The FSD Summary report uses this data.  It should be noted that the `Trips` tab in DTM can be used to view/download the raw FSD data (plus the computed root cause).
-
 DTM assigns a single cause to each trip, even though there often are multiple FSD Nodes involved.  A set of rules provided by Jay B. is used to find the root cause.  
 
 The CEBAF Element Database (CED) has information on each FSD Node that is embedded in the raw FSD data.
+
+The FSD Summary report uses this data.  It should be noted that the `Trips` tab in DTM can be used to view/download the raw FSD data (plus the computed root cause).
 
 # Root Cause Rules
 The rules are:
