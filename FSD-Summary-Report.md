@@ -5,7 +5,7 @@ When the Fast Shutdown System (FSD) trips, there may be multiple FSD Nodes flagg
 
 DTM assigns a single cause to each trip, even though there often are multiple FSD Nodes involved.  A set of rules provided by Jay B. is used to find the root cause.  
 
-The CEBAF Element Database (CED) has information on each FSD Node that is embedded in the raw FSD data.
+The CEBAF Element Database (CED) has information on each FSD Node, and that information is mapped / embedded into the raw FSD data.
 
 The FSD Summary report uses this data.  It should be noted that the `Trips` tab in DTM can be used to view/download the raw FSD data (plus the computed root cause).
 
