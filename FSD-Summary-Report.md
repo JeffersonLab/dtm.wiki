@@ -10,7 +10,7 @@ The CEBAF Element Database (CED) has information on each FSD Node, and that info
 The FSD Summary report uses this data.  It should be noted that the `Trips` tab in DTM can be used to view/download the raw FSD data (plus the computed root cause).
 
 # Root Cause Rules
-The rules are:
+The rules to determine a root cause from a set of FSD Nodes in a trip are:
 
 1. If there is zero nodes or if map to CED fails, use "Unknown/Missing".  This is either Phantom trip or misconfiguration in CED
 1. If there is just a single node in the trip, then the cause is set to the CED FSD Node "HCO Category" field
