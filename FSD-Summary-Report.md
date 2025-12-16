@@ -21,5 +21,6 @@ The rules are:
    - If CED name includes `IARAD00`, then cause = `Hall`
    - If CED types includes either `Target` or `Hall` then cause = `Hall`
 
+There are some additional rules for transforming the CED provided HCO System name into sometime more specific.  For example, If HCO System reads "Safety Systems", that is assigned the root cause, the rules say to further refine to one of "MPS (BLM)", "MPS (IC)", "MPS (BCM/BLA)", or "MPS (Multi/Other)" based on CED Type.
 
 The rules can be examined in code here: [FsdRootCauseLogic.java](https://github.com/JeffersonLab/dtm/blob/c4bc42a9b7e17d72c2dc3ee3f7714ba9cd7da0ec/src/main/java/org/jlab/dtm/business/util/FsdRootCauseLogic.java#L62-L231)
