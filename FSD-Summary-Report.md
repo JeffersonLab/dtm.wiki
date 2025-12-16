@@ -1,7 +1,7 @@
 # Overview
 How does the [FSD Summary](https://ace.jlab.org/dtm/reports/fsd-summary) report determine a single Cause for a trip?    Read on!
 
-So when the Fast Shutdown System (FSD) trips, there may be multiple FSD Nodes flagged as currently in the faulted state.  Before we reset the system, the FSD Logger daemon records the timestamp of the trip and along with all nodes currently flagged as faulted into an Oracle relational database.
+When the Fast Shutdown System (FSD) trips, there may be multiple FSD Nodes flagged as currently in the faulted state.  Before we reset the system, the FSD Logger daemon records the timestamp of the trip and along with all nodes currently flagged as faulted into an Oracle relational database.
 
 The FSD Summary report uses this data.  It should be noted that the `Trips` tab in DTM can be used to view/download the raw FSD data.
 
