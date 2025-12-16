@@ -1,0 +1,25 @@
+# Overview
+How does the FSD Summary report determine a single Cause for a trip?    Read on!
+
+So when the Fast Shutdown System (FSD) trips, there may be multiple FSD Nodes flagged as currently in the faulted state.  Before we reset the system, the FSD Logger daemon records the timestamp of the trip and along with all nodes currently flagged as faulted into an Oracle relational database.
+
+The FSD Summary report uses this data.  It should be noted that the `Trips` tab in DTM can be used to view/download the raw FSD data.
+
+The FSD Summary report assigns a single cause to each trip, even though there often multiple FSD Nodes involved.  A set of rules provided by Jay B. is used to find the root cause.  
+
+The CEBAF Element Database (CED) has information on each FSD Node that is embedded in the raw FSD data.
+
+# Root Cause Rules
+The rules are:
+
+1. If there is zero nodes or if map to CED fails, use "Unknown/Missing".  This is either Phantom trip or misconfiguration in CED
+1. If there is just a single node in the trip, then the cause is set to the CED FSD Node "HCO Category" field
+1. If there are multiple nodes, but at least one is an RF node, then the cause is RF.
+   - If RF, then we further examine to see if just C25/C50 OR just C75/C100 nodes OR just Cryomodule nodes
+1. Otherwise, we have multiple, so then, first one wins (last one in code):
+   - If CED types include both `VDiagKicker` and `HDiagKicker`, then cause = `Magnets`
+   - If CED name includes `IARAD00`, then cause = `Hall`
+   - If CED types includes either `Target` or `Hall` then cause = `Hall`
+
+
+The rules can be examined in code here: [FsdRootCauseLogic.java](https://github.com/JeffersonLab/dtm/blob/c4bc42a9b7e17d72c2dc3ee3f7714ba9cd7da0ec/src/main/java/org/jlab/dtm/business/util/FsdRootCauseLogic.java#L62-L231)
