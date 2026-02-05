@@ -7,5 +7,12 @@ A second purpose is to determine WHICH device faulted and WHEN.  A second contro
 
 As with any loosely synchronized distributed system there are two timestamps in play for a given message: the time the EPICS CA Client received a message and the timestamp bundled inside the message provided by the remote IOC indicating the time it sent the message.  In this base case, there are also two different clocks: the EPICS CA Client clock, and the remote IOC clock.   Since we're dealing with a distributed system there are actually many different IOCs, each with their own clock.  The clocks are loosely synchronized using NTP.
 
+Any given EPICS CA client can simply monitor the set of FSD related IOCs and trust the timestamps provided by each independent IOC.   It turns out that the loose NTP synchronization plus the processing delays introduced by various IOCs taking their time reporting they noticed a device fault and doing so with different scan rates isn't fine-grained enough to consistently /accurately determine first to fault or provide a consistent event ordering.
+
+There are also tangentially some cases where an IOC has a very outrageous IOC provided timestamp either because of NTP drift or because of processing delays.   
+
+An EPICS CA clients can optionally ignore the IOC provided timestamp and use it's own message received timestamp to impose a global ordering.  It's also possible to take combination of both.  The MYA archiver uses the IOC provided timestamp, unless it exceeds a difference threshold from it's message received timestamp.
+
+
 
 
