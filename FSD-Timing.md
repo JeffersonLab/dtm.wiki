@@ -13,7 +13,7 @@ There are also some cases where an IOC has a very outrageous IOC provided timest
 
 An EPICS CA client can optionally ignore the IOC provided timestamp and use it's own message received timestamp to impose a global ordering.  It's also possible to take a combination of both.  The MYA archiver uses the IOC provided timestamp, unless it exceeds a difference threshold from it's message received timestamp.
 
-Critically, there doesn't currently exist a mechanism in our current FSD system which allows us to determine first to fault or a globally synchronized event ordering with absolute certainly.  Our current strategy is to group concurrent faults together into a larger window called a trip and use heuristics / rules to guess the root cause of the trip. 
+Critically, there doesn't currently exist a mechanism in our current FSD system which allows us to determine first to fault or a globally synchronized event ordering with absolute certainly.  Any given EPICS CA Client can impose their own ordering of received messages or rely on the ordering provided by remotely distributed IOC clocks.  In neither case is the timing accuracy sufficient.  The later case has the nice side effect of being consistent (though not correct) regardless of EPICS CA Client, but suffers from having to trust remote clocks, one or more of which may be wildly incorrect.   Our current strategy is to group concurrent faults together into a larger window called a trip and use heuristics / rules to guess the root cause of the trip. 
 
 
 
