@@ -8,7 +8,7 @@ A secondary goal of the system is to allow determination of WHICH device faulted
 # Event Ordering and Timing
 As with any loosely synchronized distributed system there are two timestamps in play for a given message: the time the EPICS CA Client received a message and the timestamp bundled inside the message provided by the remote IOC indicating the time it sent the message.  In this base case, there are also two different clocks: the EPICS CA Client clock, and the remote IOC clock.   Since we're dealing with a large distributed system there are actually many different IOCs, each with their own clock.  The clocks are loosely synchronized using NTP to within roughly 10ms typically, which is about 1,000 times too slow to adequately order events happening on the order of 20µs.
 
-Any given EPICS CA client can simply monitor the set of FSD related IOCs and trust the timestamps provided by each independent IOC.   In addition to the clock sync problem, each IOC introduces varying processing delays taking their time reporting they noticed a device fault and doing so with different scan rates. 
+Any given EPICS CA client can simply monitor the set of FSD related IOCs and trust the timestamps provided by each independent IOC.   In addition to the clock sync problem, each IOC introduces varying processing delays taking their time reporting they noticed a device fault (variable and inadequately frequent scan rates). 
 
 There are also some cases where an IOC has a very outrageous IOC provided timestamp either because of NTP drift or because of processing delays.   
 
