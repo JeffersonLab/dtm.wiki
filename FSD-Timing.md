@@ -15,5 +15,8 @@ An EPICS CA client can optionally ignore the IOC provided timestamp and use it's
 
 Critically, there doesn't currently exist a mechanism in our current FSD system which allows us to determine first to fault or a globally synchronized event ordering with absolute certainly.  Any given EPICS CA Client can impose their own ordering of received messages or rely on the ordering provided by remotely distributed IOC clocks.  In neither case is the timing accuracy sufficient.  The later case has the nice side effect of being consistent (though not correct) regardless of EPICS CA Client, but suffers from having to trust remote clocks, one or more of which may be wildly incorrect.   Our current strategy is to group concurrent faults together into a larger window called a trip and use heuristics / rules to guess the root cause of the trip. 
 
-References
+# References
 - [1] https://www.jlab.org/div_dept/admin/publications/papers/90/PR90-015.pdf
+
+# See Also
+- [FSD Summary Report Notes](https://github.com/JeffersonLab/dtm/wiki/FSD-Summary-Report)
