@@ -9,9 +9,9 @@ As with any loosely synchronized distributed system there are two timestamps in 
 
 Any given EPICS CA client can simply monitor the set of FSD related IOCs and trust the timestamps provided by each independent IOC.   It turns out that the loose NTP synchronization plus the processing delays introduced by various IOCs taking their time reporting they noticed a device fault and doing so with different scan rates isn't fine-grained enough to consistently /accurately determine first to fault or provide a consistent event ordering.
 
-There are also tangentially some cases where an IOC has a very outrageous IOC provided timestamp either because of NTP drift or because of processing delays.   
+There are also some cases where an IOC has a very outrageous IOC provided timestamp either because of NTP drift or because of processing delays.   
 
-An EPICS CA clients can optionally ignore the IOC provided timestamp and use it's own message received timestamp to impose a global ordering.  It's also possible to take combination of both.  The MYA archiver uses the IOC provided timestamp, unless it exceeds a difference threshold from it's message received timestamp.
+An EPICS CA client can optionally ignore the IOC provided timestamp and use it's own message received timestamp to impose a global ordering.  It's also possible to take a combination of both.  The MYA archiver uses the IOC provided timestamp, unless it exceeds a difference threshold from it's message received timestamp.
 
 
 
