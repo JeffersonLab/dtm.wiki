@@ -1,7 +1,7 @@
 # Overview
 Here are some thoughts on event ordering and first fault finding in the JLab Fast ShutDown (FSD) system.
 
-The primary purpose of the fast shutdown system is to cut off beam before it can burn a hole in the beam line.  This happens when a positive voltage is dropped from a device in a special dedicated/separate FSD network of hierarchical nodes is detected at the root.
+The primary purpose of the fast shutdown system is to cut off beam before it can burn a hole in the beam line.  This happens when a positive voltage is dropped from a device in a special dedicated/separate FSD network of hierarchical nodes, this drop is propagated up the "tree" and is ultimately detected at the root.
 
 A secondary goal of the system is to allow determination of WHICH device faulted and WHEN.  A second control system network (EPICS), is used to monitor and report which node dropped the voltage and when.  FSD devices are tied to IOCs which report when they notice a connected device faulted.   An EPICS client registered EPICS CA monitors to be notified from IOCs about faults.  
 
